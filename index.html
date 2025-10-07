@@ -35,8 +35,6 @@ html, body {
   background: var(--panel-bg);
   backdrop-filter: blur(var(--panel-blur)) saturate(180%);
   -webkit-backdrop-filter: blur(var(--panel-blur)) saturate(180%);
-  border-radius: 24px;
-  margin: 8px;
   padding: 16px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.1);
   position: relative;
@@ -60,7 +58,7 @@ footer {
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
   z-index: 9999;
 }
-.toc-container ul { list-style: none; padding: 0; margin: 0; }
+.toc-container ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
 .toc-container li { margin: 12px 0; }
 .toc-container a {
   text-decoration: none;
@@ -76,6 +74,22 @@ footer {
   background-color: rgba(255, 255, 255, 0.6);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
 }
+@media (max-width: 768px) {
+  .toc-container {
+    top: 0;
+    right: 0;
+    left: 0;
+    transform: none;
+    border-radius: 0;
+    background-color: rgba(255,255,255,0.6);
+    padding: 8px 0;
+  }
+  .toc-container ul {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  .toc-container li { margin: 0; }
+}
 .bento-box {
   display: flex;
   gap: 16px;
@@ -84,14 +98,10 @@ footer {
   margin: auto;
   flex-wrap: wrap;
 }
-.bento-left, .bento-right > div {
-  background: rgba(255,255,255,0.3);
-  border-radius: 24px;
-  padding: 16px;
-  backdrop-filter: blur(20px) saturate(180%);
-}
 .bento-left {
   flex: 1 1 150px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 24px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -104,6 +114,9 @@ footer {
   gap: 12px;
 }
 .bento-right > div {
+  background: rgba(255,255,255,0.3);
+  border-radius: 24px;
+  padding: 16px;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -171,10 +184,6 @@ footer {
   font-weight: bold;
   cursor: pointer;
 }
-@media (max-width: 768px) {
-  .bento-box { flex-direction: column; }
-  .business-cards { flex-direction: column; gap: 12px; }
-}
 </style>
 </head>
 <body>
@@ -187,7 +196,7 @@ footer {
         <div><p>Zajmujemy się leczeniem, a także profilaktyką dolegliwości obszaru dna miednicy.</p></div>
       </div>
     </div>
-    <div class="bento-glass-cards">
+    <div class="business-cards">
       <div class="card-box">
         <div>
           <h3>Jan Kowalski</h3>
